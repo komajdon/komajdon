@@ -9,11 +9,10 @@ WORKDIR /app
 
 RUN groupadd -r komajdon && useradd -r -g komajdon komajdon
 
-COPY --from=builder /root/.local /root/.local
+COPY --from=builder /root/.local /usr/local
 COPY . .
 
-ENV PATH=/root/.local/bin:$PATH \
-    PYTHONUNBUFFERED=1 \
+ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
 EXPOSE 8000
